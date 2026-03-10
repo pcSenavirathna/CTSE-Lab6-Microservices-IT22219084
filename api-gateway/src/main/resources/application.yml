@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: order-service-root
+          uri: http://localhost:8081
+          predicates:
+            - Path=/orders
+        - id: order-service-all
+          uri: http://localhost:8081
+          predicates:
+            - Path=/orders/**
+        - id: inventory-service-root
+          uri: http://localhost:8082
+          predicates:
+            - Path=/inventory
+        - id: inventory-service-all
+          uri: http://localhost:8082
+          predicates:
+            - Path=/inventory/**
+        - id: billing-service-root
+          uri: http://localhost:8083
+          predicates:
+            - Path=/billing
+        - id: billing-service-all
+          uri: http://localhost:8083
+          predicates:
+            - Path=/billing/**
